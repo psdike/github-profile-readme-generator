@@ -2,38 +2,39 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Create a clean, personalised GitHub profile README in your browser.">
-  <title>ProfileCraft — GitHub Profile README Generator</title>
-  <link rel="stylesheet" href="style.css?v=1">
+  <meta name="description" content="Create an image-rich GitHub profile README with badges, skill icons and profile statistics.">
+  <title>ProfileCraft — GitHub Profile README Generator</title><link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-  <header><a class="brand" href="#"><span>✦</span> ProfileCraft</a><div class="header-note">GitHub profile README generator</div><a class="source" href="https://github.com/psdike/github-profile-readme-generator" target="_blank" rel="noreferrer">View source ↗</a></header>
+  <header><a class="brand" href="#"><span>PC</span>ProfileCraft</a><p>GitHub Profile README Builder</p><a href="https://github.com/psdike/github-profile-readme-generator" target="_blank" rel="noreferrer">Source ↗</a></header>
   <main>
-    <section class="intro"><p>FREE · BROWSER-ONLY · NO SIGN-IN</p><h1>Make your GitHub profile<br><em>worth opening.</em></h1><span>Everything is generated locally in your browser.</span></section>
-    <section class="workspace">
-      <form class="form-panel" id="profileForm">
-        <div class="panel-title"><span>01</span><div><h2>Your profile</h2><p>Start with the essentials.</p></div></div>
-        <label>Display name<input id="name" value="Purushottam Dike" maxlength="70"></label>
-        <label>Role / headline<input id="role" value="Senior Site Reliability Engineer · DevOps · Cloud Platform" maxlength="120"></label>
-        <label>Short introduction<textarea id="bio" rows="3">Building reliable, scalable and automated cloud infrastructure.</textarea></label>
-        <div class="two"><label>Location<input id="location" value="India"></label><label>GitHub username<input id="github" value="psdike"></label></div>
-        <div class="two"><label>LinkedIn username<input id="linkedin" value="purushottam-dike"></label><label>Email<input id="email" value="pdike11@gmail.com"></label></div>
-        <div class="panel-title second"><span>02</span><div><h2>What you do</h2><p>These become focused sections.</p></div></div>
-        <label>Core skills <small>Separate with commas</small><textarea id="skills" rows="3">Kubernetes, Terraform, AWS, Azure, GCP, Docker, GitHub Actions, Argo CD, Prometheus, Grafana, Linux</textarea></label>
-        <label>Currently focused on<input id="focus" value="Platform engineering, SRE and cloud automation"></label>
-        <label class="check"><input type="checkbox" id="stats" checked><span>Include GitHub stats cards</span></label>
-        <button type="button" class="generate" id="generate">Generate README <b>→</b></button>
-      </form>
-      <section class="preview-panel">
-        <div class="preview-head"><div><span>02</span><h2>README.md</h2></div><div class="ready"><i></i> LIVE PREVIEW</div></div>
-        <div class="preview-tabs"><button class="active" data-view="preview">Preview</button><button data-view="markdown">Markdown</button><button id="copy">Copy</button></div>
-        <article id="preview" class="rendered"></article>
-        <pre id="markdown" hidden><code></code></pre>
-        <div class="actions"><button id="download">↓ Download README.md</button><button class="copy-main" id="copyMain">Copy Markdown</button></div>
+    <section class="intro"><div><p>PROFILE README GENERATOR</p><h1>Build a profile that<br><em>looks like you.</em></h1></div><p>Choose the images, badges, skills, and sections you want. Copy a complete GitHub-ready README when it looks right.</p></section>
+    <section class="layout">
+      <aside class="controls">
+        <div class="section-title"><span>01</span><div><h2>Identity</h2><p>Use your own public profile details.</p></div></div>
+        <label>Name<input id="name" placeholder="Your name"></label>
+        <label>Professional headline<input id="role" placeholder="Developer · Designer · Creator"></label>
+        <label>One-line introduction<textarea id="bio" rows="2" placeholder="I build useful things for the web."></textarea></label>
+        <div class="grid"><label>GitHub username<input id="github" placeholder="your-username"></label><label>Location<input id="location" placeholder="Your city / country"></label></div>
+        <label>Profile or avatar image URL <small>Optional</small><input id="avatar" placeholder="https://github.com/your-username.png"></label>
+        <label>Banner / cover image URL <small>Optional</small><input id="banner" placeholder="https://.../banner.png"></label>
+        <div class="section-title divider"><span>02</span><div><h2>Links & skills</h2><p>Badges and icons are generated automatically.</p></div></div>
+        <div class="grid"><label>LinkedIn username<input id="linkedin" placeholder="your-linkedin-handle"></label><label>Website URL<input id="website" placeholder="https://example.com"></label></div>
+        <label>Email <small>Optional</small><input id="email" placeholder="you@example.com"></label>
+        <label>Skills and tools <small>Comma-separated Skill Icons names</small><textarea id="skills" rows="3" placeholder="docker,kubernetes,terraform,aws,python,go,githubactions"></textarea></label>
+        <label>Currently working on <small>Optional</small><input id="focus" placeholder="Building reliable infrastructure"></label>
+        <label>Contribution snake image URL <small>Optional</small><input id="snake" placeholder="https://.../github-contribution-grid-snake.svg"></label>
+        <div class="section-title divider"><span>03</span><div><h2>Images to include</h2><p>Toggle live GitHub image widgets.</p></div></div>
+        <div class="checks"><label><input type="checkbox" id="stats" checked><span>GitHub stats card</span></label><label><input type="checkbox" id="streak" checked><span>Contribution streak</span></label><label><input type="checkbox" id="trophy"><span>Profile trophies</span></label><label><input type="checkbox" id="toplangs" checked><span>Top languages card</span></label></div>
+        <button id="generate" type="button">Refresh README <b>↻</b></button>
+      </aside>
+      <section class="output">
+        <div class="output-head"><div><span>README.md</span><h2>Live preview</h2></div><div class="state"><i></i> GITHUB READY</div></div>
+        <div class="tabs"><button class="active" data-view="preview">Rendered preview</button><button data-view="code">Markdown + HTML</button><button id="copy">Copy</button></div>
+        <article id="preview" class="preview"></article><pre id="code" hidden><code></code></pre>
+        <div class="actions"><button id="download">↓ Download README.md</button><button id="copyMain">Copy Markdown</button></div>
       </section>
     </section>
-    <section class="support"><div><span>☕</span><div><strong>Did ProfileCraft help you?</strong><p>Support independent DevOps tools and templates.</p></div></div><div class="support-right"><a href="upi://pay?pa=psdike%40upi&pn=Purushottam%20Dike&tn=Support%20ProfileCraft">Buy me a coffee <small>psdike@upi</small></a><img src="assets/upi-qr.svg" alt="UPI QR code for psdike@upi"></div></section>
-  </main>
-  <footer><span>Designed and developed by <b>Purushottam Dike</b></span><span>MIT License</span></footer>
-  <div class="toast" id="toast">Copied to clipboard</div><script src="app.js"></script>
+    <section class="support"><div><b>☕</b><div><strong>If this generator helped, buy me a coffee.</strong><span>Support more practical developer tools.</span></div></div><div><a href="upi://pay?pa=psdike%40upi&pn=Purushottam%20Dike&tn=Support%20ProfileCraft">Support via UPI</a><img src="assets/upi-qr.svg" alt="Scan UPI QR code"></div></section>
+  </main><footer><span>Free, browser-only profile README generator.</span><span>Markdown, HTML and image widgets supported.</span></footer><div class="toast" id="toast">Copied to clipboard</div><script src="app.js"></script>
 </body></html>
