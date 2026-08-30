@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Create a clean, personalised GitHub profile README in your browser.">
+  <title>ProfileCraft — GitHub Profile README Generator</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header><a class="brand" href="#"><span>✦</span> ProfileCraft</a><div class="header-note">GitHub profile README generator</div><a class="source" href="https://github.com/psdike/github-profile-readme-generator" target="_blank" rel="noreferrer">View source ↗</a></header>
+  <main>
+    <section class="intro"><p>FREE · BROWSER-ONLY · NO SIGN-IN</p><h1>Make your GitHub profile<br><em>worth opening.</em></h1><span>Everything is generated locally in your browser.</span></section>
+    <section class="workspace">
+      <form class="form-panel" id="profileForm">
+        <div class="panel-title"><span>01</span><div><h2>Your profile</h2><p>Start with the essentials.</p></div></div>
+        <label>Display name<input id="name" value="Purushottam Dike" maxlength="70"></label>
+        <label>Role / headline<input id="role" value="Senior Site Reliability Engineer · DevOps · Cloud Platform" maxlength="120"></label>
+        <label>Short introduction<textarea id="bio" rows="3">Building reliable, scalable and automated cloud infrastructure.</textarea></label>
+        <div class="two"><label>Location<input id="location" value="India"></label><label>GitHub username<input id="github" value="psdike"></label></div>
+        <div class="two"><label>LinkedIn username<input id="linkedin" value="purushottam-dike"></label><label>Email<input id="email" value="pdike11@gmail.com"></label></div>
+        <div class="panel-title second"><span>02</span><div><h2>What you do</h2><p>These become focused sections.</p></div></div>
+        <label>Core skills <small>Separate with commas</small><textarea id="skills" rows="3">Kubernetes, Terraform, AWS, Azure, GCP, Docker, GitHub Actions, Argo CD, Prometheus, Grafana, Linux</textarea></label>
+        <label>Currently focused on<input id="focus" value="Platform engineering, SRE and cloud automation"></label>
+        <label class="check"><input type="checkbox" id="stats" checked><span>Include GitHub stats cards</span></label>
+        <button type="button" class="generate" id="generate">Generate README <b>→</b></button>
+      </form>
+      <section class="preview-panel">
+        <div class="preview-head"><div><span>02</span><h2>README.md</h2></div><div class="ready"><i></i> LIVE PREVIEW</div></div>
+        <div class="preview-tabs"><button class="active" data-view="preview">Preview</button><button data-view="markdown">Markdown</button><button id="copy">Copy</button></div>
+        <article id="preview" class="rendered"></article>
+        <pre id="markdown" hidden><code></code></pre>
+        <div class="actions"><button id="download">↓ Download README.md</button><button class="copy-main" id="copyMain">Copy Markdown</button></div>
+      </section>
+    </section>
+    <section class="support"><div><span>☕</span><div><strong>Did ProfileCraft help you?</strong><p>Support independent DevOps tools and templates.</p></div></div><div class="support-right"><a href="upi://pay?pa=psdike%40upi&pn=Purushottam%20Dike&tn=Support%20ProfileCraft">Buy me a coffee <small>psdike@upi</small></a><img src="assets/upi-qr.svg" alt="UPI QR code for psdike@upi"></div></section>
+  </main>
+  <footer><span>Designed and developed by <b>Purushottam Dike</b></span><span>MIT License</span></footer>
+  <div class="toast" id="toast">Copied to clipboard</div><script src="app.js"></script>
+</body></html>
